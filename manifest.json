@@ -1,0 +1,94 @@
+{
+  "id": "tenko.panel.mailbox",
+  "name": "Mail window layouts",
+  "version": "0.4.2",
+  "description": "Arrange the Mail window. Choose the order of the sidebar's sections, whether the search field sits above or below the message list, whether the list is grouped by day, sender or account or kept as one list, the details on each row and their order, the row menu's entries and one-line rows. Choose search, unread and reading shortcuts, and add direct access to mail folders and the message list. Tenko keeps every account, mailbox, conversation and tag and runs every action.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "panelLayout": {
+      "widget": "tools",
+      "surface": "mailbox"
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "Mail window layouts",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ]
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Layout",
+          "default": "inbox",
+          "options": [
+            {
+              "value": "inbox",
+              "label": "Inbox"
+            },
+            {
+              "value": "reading",
+              "label": "Read a thread"
+            },
+            {
+              "value": "triage",
+              "label": "Review unread"
+            }
+          ]
+        },
+        {
+          "id": "navigation",
+          "type": "select",
+          "label": "Mailbox navigation",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Use the layout alone"
+            },
+            {
+              "value": "folders",
+              "label": "Show or hide folders"
+            },
+            {
+              "value": "messages",
+              "label": "Focus message list"
+            },
+            {
+              "value": "all",
+              "label": "Both shortcuts"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "mail",
+      "description": "Find mail folders, search the inbox, review unread messages or change mailbox grouping.",
+      "keywords": [
+        "mail",
+        "mailbox",
+        "inbox",
+        "unread email",
+        "email search",
+        "mail folders",
+        "message list"
+      ],
+      "domains": [
+        "mail",
+        "navigation"
+      ]
+    }
+  }
+}

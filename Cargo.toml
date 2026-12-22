@@ -1,0 +1,15 @@
+[package]
+name = "tenko-layout-mailbox"
+version = "0.4.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "tenko_plugin"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde_json = "1"
+tenko-layout-sdk = { path = "sdk" }
+
+[workspace]
