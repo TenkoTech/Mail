@@ -1,17 +1,23 @@
-# tenko.panel.mailbox
+# Mail
 
-This is the editable Tenko interface for version 0.4.2. The release version comes from manifest.json.
+Arrange the inbox and reading controls for mail conversations.
+
+Edit `src/lib.rs` for the inbox and `src/reading.rs` for the conversation. The two layouts share one build. Tenko handles accounts, messages and sending.
+
+Open **Settings → Core Plugins → Communication and sharing → Mail** in a matching desktop build. Older builds can still show the separate packages.
+
+This is the editable Tenko interface for version 0.5.0. The release version comes from manifest.json.
 Tenko supplies the shared services and enforces each permission.
 
 ## Use this release
 
-Download tenko.panel.mailbox-0.4.2.tar.gz from Releases. Leave it compressed.
-In Tenko open Settings → Plugins → Install from download → Choose file. Review the plugin ID, version and access before confirming.
+Download tenko.panel.mailbox-0.5.0.tar.gz from Releases. Leave it compressed.
+In Tenko open Settings → Core Plugins → Install from download → Choose file. Review the plugin ID, version and access before confirming.
 If you already have the plugin, use its version controls in Settings. Keep your existing folder intact.
 
 ## Make a personal build
 
-1. In Settings → Plugins, open Manage → Source & builds for this version. Choose Download source or Create editable copy.
+1. In Settings → Core Plugins, open Manage → Source & builds for this version. Choose Download source or Create editable copy.
 2. Choose Open source folder. Edit there, or apply your changes from this tag to the matching guest files. Preserve the personal ID, project files and manifest identity Tenko created.
 3. Select Build & reload, review access and choose the personal copy. You can switch back to the original while keeping your files.
 4. To use Cartographer, choose Customize with Cartographer on the plugin card and review the proposed changes before building.

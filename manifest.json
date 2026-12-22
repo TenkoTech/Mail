@@ -1,8 +1,8 @@
 {
   "id": "tenko.panel.mailbox",
-  "name": "Mail window layouts",
-  "version": "0.4.2",
-  "description": "Arrange the Mail window. Choose the order of the sidebar's sections, whether the search field sits above or below the message list, whether the list is grouped by day, sender or account or kept as one list, the details on each row and their order, the row menu's entries and one-line rows. Choose search, unread and reading shortcuts, and add direct access to mail folders and the message list. Tenko keeps every account, mailbox, conversation and tag and runs every action.",
+  "name": "Mail",
+  "version": "0.5.0",
+  "description": "Organize your inbox and read conversations. Set the folder shortcuts, message grouping and row details, then choose how a thread opens, where its controls appear and how far each zoom step goes. Tenko handles accounts, messages, drafts and delivery.",
   "runtime": "wasm",
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
@@ -12,10 +12,14 @@
       "widget": "tools",
       "surface": "mailbox"
     },
+    "documentLayout": {
+      "widget": "tools",
+      "format": "mail"
+    },
     "widgets": [
       {
         "id": "tools",
-        "label": "Mail window layouts",
+        "label": "Mail",
         "icon": "layout",
         "menus": [
           "panel"
@@ -30,7 +34,7 @@
         {
           "id": "layout",
           "type": "select",
-          "label": "Layout",
+          "label": "Inbox layout",
           "default": "inbox",
           "options": [
             {
@@ -45,7 +49,8 @@
               "value": "triage",
               "label": "Review unread"
             }
-          ]
+          ],
+          "group": "Inbox"
         },
         {
           "id": "navigation",
@@ -69,13 +74,120 @@
               "value": "all",
               "label": "Both shortcuts"
             }
-          ]
+          ],
+          "group": "Inbox"
+        },
+        {
+          "id": "reading-layout",
+          "type": "select",
+          "label": "Conversation layout",
+          "default": "read",
+          "options": [
+            {
+              "value": "read",
+              "label": "Message reading"
+            },
+            {
+              "value": "narrow",
+              "label": "Narrow window"
+            }
+          ],
+          "group": "Conversations"
+        },
+        {
+          "id": "reading-width",
+          "type": "number",
+          "label": "Reading width (pixels)",
+          "default": 760,
+          "min": 320,
+          "max": 1600,
+          "integer": true,
+          "step": 1,
+          "group": "Conversations"
+        },
+        {
+          "id": "zoom-step",
+          "type": "number",
+          "label": "Zoom step (percentage points)",
+          "default": 10,
+          "min": 1,
+          "max": 40,
+          "integer": true,
+          "step": 1,
+          "group": "Conversations"
+        },
+        {
+          "id": "tablet-width",
+          "type": "number",
+          "label": "Tablet width (pixels)",
+          "default": 820,
+          "min": 600,
+          "max": 1366,
+          "integer": true,
+          "step": 1,
+          "group": "Conversations"
+        },
+        {
+          "id": "phone-width",
+          "type": "number",
+          "label": "Phone width (pixels)",
+          "default": 390,
+          "min": 280,
+          "max": 600,
+          "integer": true,
+          "step": 1,
+          "group": "Conversations"
+        },
+        {
+          "id": "bar-position",
+          "type": "select",
+          "label": "Reading bar",
+          "default": "top",
+          "options": [
+            {
+              "value": "top",
+              "label": "Above the conversation"
+            },
+            {
+              "value": "bottom",
+              "label": "Below the conversation"
+            }
+          ],
+          "group": "Conversations"
+        },
+        {
+          "id": "initial-width",
+          "type": "select",
+          "label": "Opening width",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Use available space"
+            },
+            {
+              "value": "reading",
+              "label": "Use reading width"
+            }
+          ],
+          "group": "Conversations"
+        },
+        {
+          "id": "initial-zoom",
+          "type": "number",
+          "label": "Opening scale (%)",
+          "default": 100,
+          "min": 70,
+          "max": 160,
+          "integer": true,
+          "step": 1,
+          "group": "Conversations"
         }
       ]
     },
     "orchestration": {
       "intent": "mail",
-      "description": "Find mail folders, search the inbox, review unread messages or change mailbox grouping.",
+      "description": "Search and organize the inbox, read email conversations, adjust reading controls or find reply and forward actions.",
       "keywords": [
         "mail",
         "mailbox",
@@ -83,7 +195,12 @@
         "unread email",
         "email search",
         "mail folders",
-        "message list"
+        "message list",
+        "read email",
+        "email thread",
+        "mail conversation",
+        "reading width",
+        "reply all"
       ],
       "domains": [
         "mail",

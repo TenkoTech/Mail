@@ -1,5 +1,7 @@
 //! Arrange the Mail window: the order of the sidebar's sections, the search field above or below the message list, how the list is grouped, the details on each row and their order, the row menu's entries and one-line rows. Choose search, unread and reading shortcuts, and add direct access to mail folders and the message list.
 //! This guest only receives its preferences. Tenko draws every mailbox, conversation and tag from its own records and keeps accounts, sign-in, compose, send, read state and tags. Every shortcut and menu entry needs an explicit click, and changing the layout never loads, sends, marks or deletes mail.
+//! See reading.rs for the conversation tab. Both surfaces use this same widget.
+mod reading;
 use serde_json::{json, Value};
 use tenko_layout_sdk::bindings;
 
@@ -179,9 +181,13 @@ impl bindings::exports::nucleus::public_widget::widget::Guest for Mailbox {
     }
 
     fn render(_id: String, props: String) -> Result<String, String> {
-        // The shortcut row: the same for every desktop, with the navigation shortcuts where the desktop offers them.
-        let row = tenko_layout_sdk::render(&props, tools)?;
         let input: Value = serde_json::from_str(&props).map_err(|_| "Invalid settings")?;
+        match input["surface"].as_str() {
+            Some("mail") => return reading::render(input),
+            Some("mailbox") => {}
+            _ => return Err("Unknown Mail surface".into()),
+        }
+        let row = tenko_layout_sdk::render(&props, tools)?;
         let shortcuts: &[&str] = if input["panelNavigationVersion"].as_u64() != Some(1) { &[] } else {
             match input["settings"]["navigation"].as_str().unwrap_or_default() {
                 "folders" => &["sidebar"],

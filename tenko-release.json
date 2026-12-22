@@ -1,7 +1,7 @@
 {
   "schema": "tenko.public-plugin/v1",
   "id": "tenko.panel.mailbox",
-  "tag": "v0.4.2",
+  "tag": "v0.5.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -16,22 +16,22 @@
     {
       "path": "Cargo.lock",
       "bytes": 8595,
-      "sha256": "d55ce74239be68da0c4b4d3c15af914afaec23cd62cb6839505181080c31d24b"
+      "sha256": "b535fe1f9cdc16a4529b7a571dc9f960daaa12b4b29058f0a549d369543250ad"
     },
     {
       "path": "Cargo.toml",
       "bytes": 226,
-      "sha256": "8f556e5c87c0eabfe1fe8d9dbf84ae7e84b46736beea0c306a64df553f43f3b0"
+      "sha256": "704daa0503b70a5ec90a7644de5ab2c806fe54bae344b9492ceea7c6712c1b7b"
     },
     {
       "path": "README.md",
-      "bytes": 2232,
-      "sha256": "98d412ee019ec49546af1734d273a44da3969be554b7460e771a097f9a62029b"
+      "bytes": 2601,
+      "sha256": "b1399899ca0200db0229f3a4cd2eecae38990a569c95a2f6e3d11be4f5abb58e"
     },
     {
       "path": "manifest.json",
-      "bytes": 2562,
-      "sha256": "5a0c3e7706265ac00ba4202e43efca60cc9b1a33f8af8c5df9d5413404a890a9"
+      "bytes": 5269,
+      "sha256": "8ebd4bee7de713c0d1630122f6ee039802555b4fbeea66b1aeb09dd2dcf0ac86"
     },
     {
       "path": "sdk/Cargo.toml",
@@ -45,8 +45,13 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 12140,
-      "sha256": "01e75caf2b0a2f006ac9ccbd2a89031881eb460eb0e228ddd95807ccaba9521e"
+      "bytes": 12321,
+      "sha256": "cfb2f79946c762b8c69694ad3485f0b917b1b3c6580ca12f3e91fe62c3d7e993"
+    },
+    {
+      "path": "src/reading.rs",
+      "bytes": 6418,
+      "sha256": "f4f46ed05e986dd37710ff8b19a08204e0f50f83bc1332b74ec592880649c36f"
     },
     {
       "path": "wit/public-services-v1.wit",
@@ -61,14 +66,14 @@
   ],
   "assets": [
     {
-      "path": "1bcfdbdbaa4220fab5b90196954233194a8b79762b2a55ae7a17d762bc0d6479.json",
-      "bytes": 29913,
-      "sha256": "1bcfdbdbaa4220fab5b90196954233194a8b79762b2a55ae7a17d762bc0d6479"
+      "path": "aacbac615f56de9b96dd31c2843ce0113b50f981e764e235c66af4ef932bcb8c.json",
+      "bytes": 40095,
+      "sha256": "aacbac615f56de9b96dd31c2843ce0113b50f981e764e235c66af4ef932bcb8c"
     },
     {
-      "path": "tenko.panel.mailbox-0.4.2.tar.gz",
-      "bytes": 73291,
-      "sha256": "c632ca3ded3746efedd5de6b00b371e67337677f0487c81a3b36964123429cfc"
+      "path": "tenko.panel.mailbox-0.5.0.tar.gz",
+      "bytes": 86176,
+      "sha256": "774c43d8bf85447dede99ef7a9f0897e24ae9f97680999f6f8104a704fef24e5"
     }
   ]
 }

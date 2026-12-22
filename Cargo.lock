@@ -189,7 +189,7 @@ dependencies = [
 
 [[package]]
 name = "tenko-layout-mailbox"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "serde_json",
  "tenko-layout-sdk",
