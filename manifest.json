@@ -1,9 +1,23 @@
 {
   "id": "tenko.panel.mailbox",
   "name": "Mail",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Organize your inbox and read conversations. Set the folder shortcuts, message grouping and row details, then choose how a thread opens, where its controls appear and how far each zoom step goes. Tenko handles accounts, messages, drafts and delivery.",
   "runtime": "wasm",
+  "activation": {
+    "commands": [
+      "tools.open"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "vault"
+    ],
+    "optional": [
+      "document"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
